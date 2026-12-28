@@ -1,5 +1,3 @@
-  ServerName mesonet-nexrad.agron.iastate.edu
-  ServerAlias level2.local
   ServerAdmin akrherz@iastate.edu
   DocumentRoot "/opt/level2website/htdocs"
   <Directory "/opt/level2website/htdocs">
