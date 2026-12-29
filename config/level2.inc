@@ -15,6 +15,16 @@
 
   Alias "/level2" "/mnt/level2"
   <Directory "/mnt/level2">
+    RewriteEngine On
+    RewriteCond "%{REQUEST_FILENAME}" "/dir\.list$" [OR]
+    RewriteCond "%{REQUEST_FILENAME}.inprogress" -f
+    RewriteRule ^ - [E=IN_PROGRESS:1]
+
+    Header always set Cache-Control "public, max-age=31536000, immutable" env=!IN_PROGRESS
+
+    # Cache inprogress files and dir.list for 30 seconds
+    Header always set Cache-Control "max-age=30, public" env=IN_PROGRESS
+
     Options Indexes FollowSymLinks
     AllowOverride None
     Order allow,deny
