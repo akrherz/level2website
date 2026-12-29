@@ -20,7 +20,13 @@
     RewriteCond "%{REQUEST_FILENAME}.inprogress" -f
     RewriteRule ^ - [E=IN_PROGRESS:1]
 
-    Header always set Cache-Control "public, max-age=31536000, immutable" env=!IN_PROGRESS
+    RewriteCond "%{REQUEST_FILENAME}" -d [OR]
+    RewriteCond "%{REQUEST_FILENAME}" "/.*\.cfg$"
+    RewriteRule ^ - [E=SHORT_CACHE:1]
+
+    Header set Cache-Control "public, max-age=31536000, immutable" "expr=%{ENV:IN_PROGRESS} != '1' && %{ENV:SHORT_CACHE} != '1'"
+    Header set Cache-Control "max-age=30, public" env=SHORT_CACHE
+    Header always set Cache-Control "no-store" "expr=%{REQUEST_STATUS} >= 400 && %{ENV:IN_PROGRESS} != '1'"
 
     # Cache inprogress files and dir.list for 30 seconds
     Header always set Cache-Control "max-age=30, public" env=IN_PROGRESS
